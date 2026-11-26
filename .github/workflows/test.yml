@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir w && cat parts/b64.* | base64 -d > bundle.tgz && echo "5e7aff30675e6cfe17abf40e1aed7700eea6718f701441d7e37dba63d044a584  bundle.tgz" | sha256sum -c - && tar xzf bundle.tgz -C w
+      - run: mkdir w && cat parts/b64.* | base64 -d > bundle.tgz && echo "7c7ca58e21072f9b18b4c37d0d40cbb5d1aaafc3e3744de8170163a4da321b74  bundle.tgz" | sha256sum -c - && tar xzf bundle.tgz -C w
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v3
