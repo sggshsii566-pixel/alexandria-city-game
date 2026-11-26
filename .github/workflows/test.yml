@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir w && cat parts/b64.* | base64 -d > bundle.tgz && echo "fbab2cef4a49f5c36db01d29d785982ba23c7a508cbac51310b4c52f2b153a41  bundle.tgz" | sha256sum -c - && tar xzf bundle.tgz -C w
+      - run: mkdir w && cat parts/b64.* | base64 -d > bundle.tgz && echo "0b770f63ff3683c87b7981db573b96a0eb66d9331dff0cd414d4f5d82eb6fe49  bundle.tgz" | sha256sum -c - && tar xzf bundle.tgz -C w
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v3
@@ -39,6 +39,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mv app-release.apk alexcity-1.1.0.apk
-          sha256sum alexcity-1.1.0.apk > SHA256.txt
-          gh release create alexcity-run${{ github.run_number }} alexcity-1.1.0.apk SHA256.txt --repo ${{ github.repository }} --prerelease --title "Mido City 3D v${{ github.run_number }} UNTESTED on device" --notes "Android app wrapping the 3D Alexandria game. Compiles and signs in CI. Not yet tested on a phone."
+          mv app-release.apk alexcity-1.2.0.apk
+          sha256sum alexcity-1.2.0.apk > SHA256.txt
+          gh release create alexcity-run${{ github.run_number }} alexcity-1.2.0.apk SHA256.txt --repo ${{ github.repository }} --prerelease --title "Mido City 3D v${{ github.run_number }} UNTESTED on device" --notes "Android app wrapping the 3D Alexandria game. Compiles and signs in CI. Not yet tested on a phone."
